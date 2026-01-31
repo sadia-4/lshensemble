@@ -75,6 +75,21 @@ func Containment(q, x []uint64, qSize, xSize int) float64 {
 	}
 	return c
 }
+// Jaccard returns the estimated Jaccard similarity between two signatures.
+// MODIFIED: This is now the PRIMARY function - returns Jaccard similarity directly.
+// sig1 and sig2 are MinHash signatures to compare.
+func Jaccard(sig1, sig2 []uint64) float64 {
+	if len(sig1) == 0 || len(sig2) == 0 {
+		return 0.0
+	}
+	var eq int
+	for i := range sig1 {
+		if sig1[i] == sig2[i] {
+			eq++
+		}
+	}
+	return float64(eq) / float64(len(sig1))
+}
 
 // SigToBytes serializes the signature into byte slice
 func SigToBytes(sig []uint64) []byte {

@@ -1,6 +1,6 @@
 # LSH Ensemble
 
-[![Build Status](https://travis-ci.org/ekzhu/lshensemble.svg?branch=master)](https://travis-ci.org/ekzhu/lshensemble)
+[![Build Status](https://travis-ci.org/ekzhu/svg?branch=master)](https://travis-ci.org/ekzhu/lshensemble)
 [![GoDoc](https://godoc.org/github.com/ekzhu/lshensemble?status.svg)](https://godoc.org/github.com/ekzhu/lshensemble)
 [![DOI](https://zenodo.org/badge/68092131.svg)](https://zenodo.org/badge/latestdoi/68092131)
 
@@ -44,7 +44,7 @@ Import the library in your `import`:
 
 ```go
 import (
-	"github.com/ekzhu/lshensemble"
+	
 )
 ```
 
@@ -62,7 +62,7 @@ keys []string // each key corresponds to the domain at the same index
 // ...
 
 // initializing the domain records to hold the MinHash signatures
-domainRecords := make([]*lshensemble.DomainRecord, len(domains))
+domainRecords := make([]*DomainRecord, len(domains))
 
 // set the minhash seed
 seed := 42
@@ -72,11 +72,11 @@ numHash := 256
 
 // create the domain records with the signatures
 for i := range domains {
-	mh := lshensemble.NewMinhash(seed, numHash)
+	mh := NewMinhash(seed, numHash)
 	for v := range domains[i] {
 		mh.Push([]byte(v))
 	}
-	domainRecords[i] := &lshensemble.DomainRecord {
+	domainRecords[i] := &DomainRecord {
 		Key       : keys[i],
 		Size      : len(domains[i]),
 		Signature : mh.Signature()
@@ -89,7 +89,7 @@ their sizes. `BySize` wrapper allows the domains to tbe sorted using the build-i
 package.
 
 ```go
-sort.Sort(lshensemble.BySize(domainRecords))
+sort.Sort(BySize(domainRecords))
 ```
 
 Now you can use `BootstrapLshEnsembleOptimal`/`BootstrapLshEnsembleEquiDepth`
@@ -122,17 +122,17 @@ maxK := 4
 
 // Create index using equi-depth partitioning
 // You can also use BootstrapLshEnsemblePlusEquiDepth for better accuracy
-index_eqd, err := lshensemble.BootstrapLshEnsembleEquiDepth(numPart, numHash, maxK, 
-    len(domainRecords), lshensemble.Recs2Chan(domainRecords))
+index_eqd, err := BootstrapLshEnsembleEquiDepth(numPart, numHash, maxK, 
+    len(domainRecords), Recs2Chan(domainRecords))
 if err != nil {
 	panic(err)
 }
 
 // Create index using optimal partitioning
 // You can also use BootstrapLshEnsemblePlusOptimal for better accuracy
-index_opt, err := lshensemble.BootstrapLshEnsembleOptimal(numPart, numHash, maxK,
-    func () <-chan *lshensemble.DomainRecord { 
-        return lshensemble.Recs2Chan(domainRecords); 
+index_opt, err := BootstrapLshEnsembleOptimal(numPart, numHash, maxK,
+    func () <-chan *DomainRecord { 
+        return Recs2Chan(domainRecords); 
     })
 if err != nil {
 	panic(err)
